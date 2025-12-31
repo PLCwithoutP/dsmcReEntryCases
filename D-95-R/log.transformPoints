@@ -1,0 +1,33 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1706                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v1706
+Arch   : "LSB;label=32;scalar=64"
+Exec   : transformPoints -yawPitchRoll (0 45 0)
+Date   : Dec 31 2025
+Time   : 19:37:53
+Host   : "FurkanLinux"
+PID    : 908344
+Case   : /home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/orionReEntryProblem/D-95-R
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Rotating points by
+    yaw   0
+    pitch 45
+    roll  0
+Rotating points by quaternion (0.9238795325 (0 0.3826834324 0))
+Writing points into directory "/home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/orionReEntryProblem/D-95-R/constant/polyMesh"
+
+
+End
+

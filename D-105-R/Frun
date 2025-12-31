@@ -1,0 +1,8 @@
+#!/bin/bash
+
+blockMesh | tee log.blockMesh
+snappyHexMesh -overwrite | tee log.snappyHexMesh
+transformPoints -yawPitchRoll '(0 45 0)' | tee log.transformPoints
+dsmcInitialise+ | tee log.dsmcInitialise+
+decomposePar | tee log.decomposePar
+mpirun -np 4 dsmcFoam+ -parallel | tee log.dsmcFoam+

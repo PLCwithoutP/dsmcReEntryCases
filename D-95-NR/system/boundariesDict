@@ -1,0 +1,127 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1706                                 |
+|   \\  /    A nd           | Web:      http://www.openfoam.org               |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      boundariesDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "../input_file"
+
+dsmcPatchBoundaries
+(
+    boundary
+    {
+        patchBoundaryProperties
+        {
+            patchName                           spline;
+        }
+
+        boundaryModel   dsmcDeletionPatch;
+
+        dsmcDeletionPatchProperties
+        {
+            allSpecies		yes;
+        }
+    }
+
+    boundary
+    {
+        patchBoundaryProperties
+        {
+            patchName                           inlet;
+        }
+
+        boundaryModel   dsmcDeletionPatch;
+
+        dsmcDeletionPatchProperties
+        {
+            allSpecies                yes;
+        }
+    }
+
+    boundary
+    {
+        patchBoundaryProperties
+        {
+            patchName         orion;
+        }
+
+        boundaryModel   dsmcDiffuseWallPatch;
+
+        dsmcDiffuseWallPatchProperties
+        {
+            velocity 			(0 0 0);
+            temperature			$T_wall;
+        }
+    }
+);
+
+dsmcCyclicBoundaries
+(
+
+);
+
+dsmcGeneralBoundaries
+(
+    boundary
+    {
+        generalBoundaryProperties
+        {
+        patchName                           spline;
+        }
+
+        boundaryModel   dsmcFreeStreamInflowPatch;
+
+        dsmcFreeStreamInflowPatchProperties
+        {
+            typeIds                         (N2 O2);
+            velocity		       ($U_inf 0 0);
+            translationalTemperature	     $T_inf;
+            rotationalTemperature            $T_inf;
+            vibrationalTemperature           $T_inf;
+            electronicTemperature                 0;
+            numberDensities
+            {
+                N2                         $rhoN_N2;
+                O2                         $rhoN_O2;
+            };
+        }
+    }
+
+    boundary
+    {
+        generalBoundaryProperties
+        {
+            patchName                           inlet;
+        }
+
+        boundaryModel   dsmcFreeStreamInflowPatch;
+
+        dsmcFreeStreamInflowPatchProperties
+        {
+            typeIds                         (N2 O2);
+            velocity		       ($U_inf 0 0);
+            translationalTemperature	     $T_inf;
+            rotationalTemperature            $T_inf;
+            vibrationalTemperature           $T_inf;
+            electronicTemperature                 0;
+            numberDensities
+            {
+                N2                         $rhoN_N2;
+                O2                         $rhoN_O2;
+            };
+        }
+    }
+);
+
+// ************************************************************************* //

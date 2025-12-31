@@ -1,0 +1,7 @@
+#!/bin/bash
+
+while true; do
+  /bin/python3 plot_forceCoeffs.py log.dsmcFoam+ --coeffs Cd
+  sleep 10
+done
+

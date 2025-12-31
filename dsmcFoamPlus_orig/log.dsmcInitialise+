@@ -1,0 +1,56 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1706                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v1706
+Arch   : "LSB;label=32;scalar=64"
+Exec   : dsmcInitialise+
+Date   : Dec 27 2025
+Time   : 14:52:39
+Host   : "FurkanLinux"
+PID    : 688574
+Case   : /home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/dsmcFoam+/orion107kmNR
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+Create mesh for time = 0
+
+Selecting dynamicFvMesh dynamicRefineFvMesh
+Detected 3117 cells that are protected from refinement. Writing these to cellSet protectedCells.
+Initialising dsmc for Time = 0
+
+Selecting the coordinate system model:	dsmcCartesian
+
+Selecting the time-step model:	dsmcConstantTimeStepModel
+
+Constant time-step model:
+- time-step [sec]	7e-06
+
+Selecting the porous measurement model:	dsmcNoPorousMediumMeasurements
+
+clearing existing field of parcels 
+
+Constructing constant properties for
+	N2
+	O2
+
+Creating dsmc configurations: 
+
+Selecting dsmcConfiguration dsmcMeshFill
+
+Initialising particles
+
+Initial no. of parcels: 0 added parcels: 642457, total no. of parcels: 642457
+
+ClockTime = 2 s
+
+End
+

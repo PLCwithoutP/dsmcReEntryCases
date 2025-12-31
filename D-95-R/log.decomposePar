@@ -1,0 +1,102 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1706                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : v1706
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar
+Date   : Dec 31 2025
+Time   : 19:37:55
+Host   : "FurkanLinux"
+PID    : 908350
+Case   : /home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/orionReEntryProblem/D-95-R
+nProcs : 1
+sigFpe : Enabling floating point exception trapping (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 10)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+
+
+Decomposing mesh region0
+
+Create mesh
+
+Calculating distribution of cells
+Selecting decompositionMethod scotch
+
+Finished decomposition in 0.11 s
+
+Calculating original mesh data
+
+Distributing cells to processors
+
+Distributing faces to processors
+
+Distributing points to processors
+
+Constructing processor meshes
+Reading hexRef8 data : cellLevel
+Reading hexRef8 data : pointLevel
+Reading hexRef8 data : level0Edge
+
+Processor 0
+    Number of cells = 15117
+    Number of faces shared with processor 1 = 812
+    Number of faces shared with processor 2 = 629
+    Number of faces shared with processor 3 = 502
+    Number of processor patches = 3
+    Number of processor faces = 1943
+    Number of boundary faces = 2687
+
+Processor 1
+    Number of cells = 15101
+    Number of faces shared with processor 0 = 812
+    Number of faces shared with processor 2 = 181
+    Number of faces shared with processor 3 = 814
+    Number of processor patches = 3
+    Number of processor faces = 1807
+    Number of boundary faces = 2765
+
+Processor 2
+    Number of cells = 15007
+    Number of faces shared with processor 0 = 629
+    Number of faces shared with processor 1 = 181
+    Number of faces shared with processor 3 = 969
+    Number of processor patches = 3
+    Number of processor faces = 1779
+    Number of boundary faces = 2226
+
+Processor 3
+    Number of cells = 15043
+    Number of faces shared with processor 0 = 502
+    Number of faces shared with processor 1 = 814
+    Number of faces shared with processor 2 = 969
+    Number of processor patches = 3
+    Number of processor faces = 2285
+    Number of boundary faces = 1698
+
+Number of processor faces = 3907
+Max number of cells = 15117 (0.3318510652% above average 15067)
+Max number of processor patches = 3 (0% above average 3)
+Max number of faces between processors = 2285 (16.96954185% above average 1953.5)
+
+Time = 0
+Identified lagrangian data set: "dsmc"
+
+Processor 0: field transfer
+Detected additional non-decomposed files in "/home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/orionReEntryProblem/D-95-R/0/uniform"
+Processor 1: field transfer
+Detected additional non-decomposed files in "/home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/orionReEntryProblem/D-95-R/0/uniform"
+Processor 2: field transfer
+Detected additional non-decomposed files in "/home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/orionReEntryProblem/D-95-R/0/uniform"
+Processor 3: field transfer
+Detected additional non-decomposed files in "/home/t12022124597/Desktop/cfdProjects/openFoam/OF1706/orionReEntryProblem/D-95-R/0/uniform"
+
+End
+

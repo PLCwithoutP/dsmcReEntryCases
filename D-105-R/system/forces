@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1706                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.org                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      forces;
+}
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+forces
+{
+    type forces;
+    functionObjectLibs ("libforces.so");
+    log yes;
+    writeFields no;
+    patches ("orion"); // edit accordingly
+    CofR (0 0 0);
+    directForceDensity true;
+    fD fD_mixture; // edit accordingly
+}
+
+
+dsmcForceCoeffsIbrahim
+{
+    type            forceCoeffs;
+    libs            ("libforces.so");   // OpenFOAM-v1706 style
+
+    enabled         true;
+    log             yes;
+
+    // --- Choose your wall patches here ---
+    patches         ("orion");            // <-- CHANGE THIS
+
+    // --- DSMC: use directly-supplied force density field (avoids needing U and p) ---
+    directForceDensity  yes;
+    fD              fD_mixture;                 // <-- if your field name differs, change it
+
+    // --- Reference quantities for coefficients (set to your freestream values) ---
+    rho             rhoInf;
+    rhoInf          3.92448e-7;                // [kg/m3]  <-- CHANGE THIS
+    magUInf         7600;               // [m/s]    <-- CHANGE THIS
+    Aref            9.75;                // [m2]     <-- CHANGE THIS
+    lRef            1.0;                // [m]      <-- CHANGE THIS
+
+    // Directions (global coordinate system)
+    // body axis is rotated -26° (clockwise) in x–y plane:
+    dragDir ( 1 0 0 );
+    liftDir ( 0 0 1 );
+    pitchAxis (0 1 0);
+
+
+    CofR            (0 0 0);            // moment reference point (optional)
+
+    // Output control (pick something reasonable for DSMC)
+    writeFields     no;
+    writeControl    runTime;
+    writeInterval   7e-4;               
+}
+
+

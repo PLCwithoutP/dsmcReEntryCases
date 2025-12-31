@@ -1,0 +1,14 @@
+// BOUNDARY VALUES
+T_wall                            951; // K
+T_inf                             189; // K 
+U_inf                            7600; // m/s
+
+rhoN_N2                    3.847808e19; // 1/m^3 (number density)
+rhoN_O2                    9.642870e18; // 1/m^3 (number density)
+
+// CONTROL DICT
+t_deltaT                       1.0e-8;
+t_writeInterval                1.0e-6;
+t_purgeWrite                        0;
+t_endTime                      2.0e-3;
+
